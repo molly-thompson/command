@@ -17,6 +17,12 @@
     "allowImportingTsExtensions": true,
     "noEmit": true,
     "strictNullChecks": true,
-    "types": ["node", "vite/client"]
+    "types": ["node", "vite/client"],
+    "exactOptionalPropertyTypes": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true
   }
 }
