@@ -1,126 +1,112 @@
-# command
+# Command
 
-This project was scaffolded from [Cove Stack](https://github.com/mugnavo/cove) with [`create-cove`](https://github.com/mugnavo/create-cove).
+Command is a connected workspace for tasks, projects, notes, skills, and daily planning. Rather than treating these as isolated functions, Command connects them within a shared workspace, allowing information and context to flow between different areas of the application. In doing so, Command aims to simplify the management of work and knowledge. Its web interface provides intuitive, direct interaction, while its MCP capabilities expose workspace functionality to AI agents, enabling them to interact with Command as part of broader workflows.
 
-> [!NOTE]
-> [TanStarter is now Cove Stack.](https://github.com/mugnavo/cove/issues/96)
+## Overview
 
-```bash
-pnpm create cove
-```
+### Key domain areas
 
-- [React](https://react.dev) + TanStack [Start](https://tanstack.com/start/latest) + [Router](https://tanstack.com/router/latest) + [Query](https://tanstack.com/query/latest)
-- [Tailwind CSS](https://tailwindcss.com/) + [shadcn/ui](https://ui.shadcn.com/) + [Base UI](https://base-ui.com/) (base-rhea, [`--preset b1au68YWO`](https://ui.shadcn.com/create?preset=b1au68YWO&base=base&template=start&pointer=true))
-- [Drizzle ORM](https://orm.drizzle.team/) + PostgreSQL
-- [Better Auth](https://better-auth.com/)
-- [Vite Plus](https://viteplus.dev/) + [Nitro](https://nitro.build/)
+Application domain areas are grouped as follows:
 
-> [!TIP]
-> This template is also available as a monorepo, powered by Vite+ and pnpm workspaces. See [mugnavo/cove-monorepo](https://github.com/mugnavo/cove-monorepo).
+- Tasks — Manage individual tasks, priorities, deadlines, and progress
+- Projects — Organise work around larger goals and outcomes
+- Notes — Capture and organise information and knowledge
+- Skills — Manage reusable knowledge and capabilities
+- Planning — Organise time and activities through daily and longer-term planning
+
+### Interfaces
+
+Command provides two primary interfaces for interacting with workspace functionality:
+
+- Web application — A user-facing interface for directly managing and interacting with your workspace
+- MCP integration — Exposes workspace capabilities to compatible AI agents, enabling them to interact with Command and incorporate its functionality into broader workflows
+
+## Project Status
+
+Command is currently in early development. The project is undergoing initial setup, with implementation and refinement of its core functionality ongoing.
+
+Architecture, interfaces, and features may evolve as development progresses.
+
+## Stack
+
+- Core:
+  - Language: TypeScript
+  - Framework: React 19, TanStack Start
+  - Build and runtime: Vite+, Nitro
+  - Authentication: Better Auth
+- UI:
+  - Styling: Tailwind CSS v4
+  - Components: shadcn/ui (Base UI), ReUI
+- Data:
+  - Database: PostgreSQL
+  - ORM: Drizzle ORM
+  - Validation: Zod
+  - Data fetching: TanStack Query
+- Tooling:
+  - Environment management: Varlock
+  - Testing: Vitest, React Testing Library
+  - Code quality: Oxlint, Oxfmt
+- Deployment:
+  - Build: Cloud Build
+  - Hosting: Cloud Run
+
+## Documentation
+
+Project documentation is maintained in the [docs/](docs/) directory.
+
+| Category                                 | Description                                                  |
+| ---------------------------------------- | ------------------------------------------------------------ |
+| [Concepts](docs/concepts/)               | Product vision, scope, and domain concepts                   |
+| [Architecture](docs/architecture/)       | System architecture, data model, and architectural decisions |
+| [Getting started](docs/getting-started/) | Local development and configuration                          |
+| [Engineering](docs/engineering/)         | Security, testing, and deployment                            |
+| [Reference](docs/reference/)             | Authentication, integrations, and design system              |
+| [Proposals](docs/proposals/)             | Open questions and proposed changes                          |
+
+See the [documentation index](docs/index.md) for a complete guide.
+
+### Key documents
+
+If you're getting familiar with the codebase, these are good places to start:
+
+- [Local development](docs/getting-started/local-development.md) — Setting up and running Command locally.
+- [Domain model](docs/concepts/domain-model.md) — Understanding the core concepts and relationships within Command.
+- [Architecture overview](docs/architecture/overview.md) — Understanding the system's overall structure and design.
+- [Architecture decisions](docs/architecture/decisions/README.md) — Exploring the reasoning behind significant architectural choices.
 
 ## Getting Started
 
-#### Prerequisites
+This is an overview of the key steps. For the full getting started guide, see [Local Development](docs/getting-started/local-development.md) and [Configuration](docs/getting-started/configuration.md).
 
-- [Node.js](https://nodejs.org/en/download) >= 26
-- [pnpm](https://pnpm.io/installation) >= 12
-- [Vite Plus](https://viteplus.dev/guide/#install-vp) (`vp`)
+### Prerequisites
 
-#### Setup
+- Node.js >=26.15.1
+- pnpm 12+
 
-1. [Use this template](https://github.com/new?template_name=cove&template_owner=mugnavo) or create a project using our CLI:
+### Installation
 
-   ```bash
-   pnpm create cove
-   ```
+Clone the repository and install dependencies:
 
-2. Create a `.env.local` file with your values, based on [`.env.schema`](./.env.schema), then validate them:
+```bash
+git clone https://github.com/molly-thompson/command.git
+cd command
+pnpm install
+```
 
-   ```sh
-   vpr env:load
-   ```
+Configure your environment variables in .env.local, using [.env.schema](/.env.schema) as a template.
 
-3. Generate the initial migration with drizzle-kit, then apply to your database:
+> [!WARNING] Never commit sensitive information, including secrets.
 
-   ```sh
-   vpr db generate
-   vpr db migrate
-   ```
+Once configured, start the development server:
 
-   https://orm.drizzle.team/docs/migrations
+```bash
+pnpm dev
+```
 
-4. Run the development server:
+View the application running locally on http://localhost:3000.
 
-   ```bash
-   vpr dev
-   ```
+## Acknowledgements
 
-   The development server should now be running at [http://localhost:3000](http://localhost:3000).
+Command is built on [Cove Stack](https://github.com/mugnavo/cove), a TanStack Start starter providing the foundation for its application stack and development tooling.
 
-## Environment variables
-
-[Varlock](https://varlock.dev/) keeps the environment-variable contract in `.env.schema` and generates types from it. Put local values, including secrets, in the uncommitted `.env.local`, then run `vpr env:load` to validate them.
-
-In application code, `import { ENV } from "varlock/env"` instead of reading `process.env` directly.
-
-## Logging
-
-[evlog](https://www.evlog.dev/) is wired into the app through Nitro and emits one structured event per request. Add a [drain](https://www.evlog.dev/integrate/adapters/overview) when production needs logs sent to your chosen provider.
-
-## Deploying to production
-
-[![Netlify Status](https://api.netlify.com/api/v1/badges/66acdee6-8e42-436f-9943-a67cad998f63/deploy-status)](https://app.netlify.com/projects/mugnavo-cove/deploys)
-
-The [vite config](./vite.config.ts) is configured to use Nitro by default, which supports many [deployment presets](https://nitro.build/deploy) like Netlify, Vercel, Node.js, and more.
-
-Refer to the [TanStack Start hosting docs](https://tanstack.com/start/latest/docs/framework/react/guide/hosting) for more information.
-
-## Issue watchlist
-
-- [Devtools releases](https://github.com/TanStack/devtools/releases) - TanStack Devtools is in alpha and may still have breaking changes.
-- [Nitro v3 RC](https://nitro.build/blog/v3-rc) - The template is configured with Nitro v3 RC by default.
-- [Drizzle ORM v1 RC](https://orm.drizzle.team/docs/relations-v1-v2) - Drizzle ORM v1 is in RC with relations v2.
-
-## Goodies
-
-#### Upgrading dependencies
-
-Dependency versions are pinned, so they may be slightly outdated when you create your project. To selectively upgrade packages, run `vpr deps` or `vpx taze@latest -Ilw --maturity-period 3`.
-
-#### Scripts
-
-Check [package.json](./package.json) for the full list of available scripts.
-
-- **`auth:generate`** - Regenerate the [auth db schema](./src/lib/db/schema/auth.schema.ts) if you've made changes to your Better Auth [config](./src/lib/auth/auth.ts).
-- **`db`** - Run [drizzle-kit](https://orm.drizzle.team/docs/kit-overview) commands. (e.g. `vpr db generate`, `vpr db studio`)
-- **`ui`** - The shadcn/ui CLI. (e.g. `vpr ui add button`)
-- **`format`**, **`lint`** - Run Oxfmt and Oxlint, or both via `vpr check`.
-- **`deps`** - Selectively upgrade dependencies via taze.
-
-#### Utilities
-
-- [`auth/middleware.ts`](./src/lib/auth/middleware.ts) - Sample middleware for enforcing authentication on server functions & API routes.
-- [`theme-toggle.tsx`](./src/components/theme-toggle.tsx), [`theme-provider.tsx`](./src/components/theme-provider.tsx) - A theme toggle and provider for toggling between light and dark mode.
-
-#### Testing
-
-The [testing foundation](./.agents/testing.md) uses Vitest and Playwright and is intentionally lightweight. For short-lived prototypes, it can be safely ignored or removed.
-
-- `vpr test` (or Vite+'s built-in `vp test`) runs the Vitest unit and local integration tests once.
-- `vpr test watch` runs Vitest in watch mode.
-- `vpr test:e2e` builds the app and runs the Playwright end-to-end tests.
-
-## License
-
-Code in this template is public domain via [Unlicense](./LICENSE). Feel free to remove or replace for your own project.
-
-## Ecosystem
-
-- [@tanstack/intent](https://tanstack.com/intent/latest/docs/getting-started/quick-start-consumers) - Up-to-date skills for your AI agents, auto-synchronized from your installed dependencies.
-- [awesome-tanstack-start](https://github.com/Balastrong/awesome-tanstack-start) - A curated list of awesome resources for TanStack Start.
-- [shadcn/ui Directory](https://ui.shadcn.com/docs/directory), [shoogle.dev](https://shoogle.dev/) - Component directories & registries for shadcn/ui.
-
-## Related templates
-
-- [mugnavo/cove-monorepo](https://github.com/mugnavo/cove-monorepo) - A minimal monorepo version of this template, powered by Vite+ and pnpm workspaces.
-- [tsu-moe/tsu-stack](https://github.com/tsu-moe/tsu-stack) - An opinionated and batteries-included monorepo template from Luzefiru, built on cove-monorepo, with Paraglide.js (i18n), Hono, oRPC, and more.
+The project builds upon and adapts this foundation to support Command's own architecture, functionality, and design direction.
