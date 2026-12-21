@@ -13,6 +13,18 @@ export const relations = defineRelations(schema, (r) => ({
       from: r.workspace.id,
       to: r.workspaceSettings.workspaceId,
     }),
+    taskStatuses: r.many.workspaceTaskStatus({
+      from: r.workspace.id,
+      to: r.workspaceTaskStatus.workspaceId,
+    }),
+    taskPriorities: r.many.workspaceTaskPriority({
+      from: r.workspace.id,
+      to: r.workspaceTaskPriority.workspaceId,
+    }),
+    timeBlockTypes: r.many.workspaceTimeBlockType({
+      from: r.workspace.id,
+      to: r.workspaceTimeBlockType.workspaceId,
+    }),
     projects: r.many.project({
       from: r.workspace.id,
       to: r.project.workspaceId,
@@ -53,12 +65,53 @@ export const relations = defineRelations(schema, (r) => ({
       from: r.workspace.id,
       to: r.taskSkill.workspaceId,
     }),
+    timeBlocks: r.many.timeBlock({
+      from: r.workspace.id,
+      to: r.timeBlock.workspaceId,
+    }),
+    activityLogs: r.many.activityLog({
+      from: r.workspace.id,
+      to: r.activityLog.workspaceId,
+    }),
   },
   workspaceSettings: {
     workspace: r.one.workspace({
       from: r.workspaceSettings.workspaceId,
       to: r.workspace.id,
       optional: false,
+    }),
+  },
+  workspaceTaskStatus: {
+    workspace: r.one.workspace({
+      from: r.workspaceTaskStatus.workspaceId,
+      to: r.workspace.id,
+      optional: false,
+    }),
+    tasks: r.many.task({
+      from: [r.workspaceTaskStatus.workspaceId, r.workspaceTaskStatus.id],
+      to: [r.task.workspaceId, r.task.statusOptionId],
+    }),
+  },
+  workspaceTaskPriority: {
+    workspace: r.one.workspace({
+      from: r.workspaceTaskPriority.workspaceId,
+      to: r.workspace.id,
+      optional: false,
+    }),
+    tasks: r.many.task({
+      from: [r.workspaceTaskPriority.workspaceId, r.workspaceTaskPriority.id],
+      to: [r.task.workspaceId, r.task.priorityOptionId],
+    }),
+  },
+  workspaceTimeBlockType: {
+    workspace: r.one.workspace({
+      from: r.workspaceTimeBlockType.workspaceId,
+      to: r.workspace.id,
+      optional: false,
+    }),
+    timeBlocks: r.many.timeBlock({
+      from: [r.workspaceTimeBlockType.workspaceId, r.workspaceTimeBlockType.id],
+      to: [r.timeBlock.workspaceId, r.timeBlock.typeId],
     }),
   },
   project: {
@@ -125,6 +178,15 @@ export const relations = defineRelations(schema, (r) => ({
       from: r.task.workspaceId,
       to: r.workspace.id,
       optional: false,
+    }),
+    statusOption: r.one.workspaceTaskStatus({
+      from: [r.task.workspaceId, r.task.statusOptionId],
+      to: [r.workspaceTaskStatus.workspaceId, r.workspaceTaskStatus.id],
+      optional: false,
+    }),
+    priorityOption: r.one.workspaceTaskPriority({
+      from: [r.task.workspaceId, r.task.priorityOptionId],
+      to: [r.workspaceTaskPriority.workspaceId, r.workspaceTaskPriority.id],
     }),
     parent: r.one.task({
       from: [r.task.workspaceId, r.task.parentId],
@@ -295,6 +357,29 @@ export const relations = defineRelations(schema, (r) => ({
     taskSkills: r.many.taskSkill({
       from: [r.skill.workspaceId, r.skill.id],
       to: [r.taskSkill.workspaceId, r.taskSkill.skillId],
+    }),
+  },
+  timeBlock: {
+    workspace: r.one.workspace({
+      from: r.timeBlock.workspaceId,
+      to: r.workspace.id,
+      optional: false,
+    }),
+    type: r.one.workspaceTimeBlockType({
+      from: [r.timeBlock.workspaceId, r.timeBlock.typeId],
+      to: [r.workspaceTimeBlockType.workspaceId, r.workspaceTimeBlockType.id],
+      optional: false,
+    }),
+  },
+  activityLog: {
+    workspace: r.one.workspace({
+      from: r.activityLog.workspaceId,
+      to: r.workspace.id,
+      optional: false,
+    }),
+    actor: r.one.user({
+      from: r.activityLog.actorUserId,
+      to: r.user.id,
     }),
   },
   projectTask: {
