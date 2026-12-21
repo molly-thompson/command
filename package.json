@@ -92,7 +92,10 @@
   "generator": "create-cove",
   "intent": {
     "skills": [
-      "@tanstack/*"
+      "@tanstack/*",
+      "varlock",
+      "drizzle-kit",
+      "dotenv"
     ]
   }
 }
