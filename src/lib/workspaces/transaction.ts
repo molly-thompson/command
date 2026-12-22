@@ -1,15 +1,24 @@
 import { eq } from "drizzle-orm";
+import type { AnyRelations } from "drizzle-orm";
+import type { PgAsyncDatabase, PgAsyncTransaction } from "drizzle-orm/pg-core";
+import type { PgQueryResultHKT } from "drizzle-orm/pg-core";
 
 import { workspace } from "#/lib/db/schema/domain.schema.ts";
 
-export type WorkspaceDatabase = typeof import("#/lib/db/index.ts").db;
+export type WorkspaceDatabase<
+  TQueryResult extends PgQueryResultHKT = PgQueryResultHKT,
+  TRelations extends AnyRelations = AnyRelations,
+> = PgAsyncDatabase<TQueryResult, TRelations>;
 
-export type WorkspaceTransaction = Parameters<Parameters<WorkspaceDatabase["transaction"]>[0]>[0];
+export type WorkspaceTransaction<
+  TQueryResult extends PgQueryResultHKT = PgQueryResultHKT,
+  TRelations extends AnyRelations = AnyRelations,
+> = PgAsyncTransaction<TQueryResult, TRelations>;
 
-export async function withLockedWorkspace<T>(
-  database: WorkspaceDatabase,
+export async function withLockedWorkspace<T, TDatabase extends WorkspaceDatabase>(
+  database: TDatabase,
   workspaceId: string,
-  action: (transaction: WorkspaceTransaction) => Promise<T>,
+  action: (transaction: Parameters<Parameters<TDatabase["transaction"]>[0]>[0]) => Promise<T>,
 ) {
   return database.transaction(async (transaction) => {
     const [lockedWorkspace] = await transaction
