@@ -17,8 +17,26 @@ export default defineConfig(({ mode }) => ({
 
   // Vitest (via Vite+) - https://viteplus.dev/guide/test
   test: {
-    include: ["src/**/*.test.{ts,tsx}"],
     passWithNoTests: true,
+    environment: "node",
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: "unit",
+          include: ["src/**/*.test.{ts,tsx}"],
+          exclude: ["src/**/*.integration.test.{ts,tsx}"],
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: "integration",
+          include: ["src/**/*.integration.test.{ts,tsx}"],
+          fileParallelism: false,
+        },
+      },
+    ],
   },
 
   // Oxfmt - https://oxc.rs/docs/guide/usage/formatter/config.html
